@@ -311,3 +311,37 @@
   .contact-links li:nth-child(2) a:hover { background: var(--blue-t); }
   .contact-links li:nth-child(3) a:hover { background: var(--pink); }
 }
+
+/* ---------- project cards: image with a faded dark overlay ---------- */
+.proj { flex: 0 0 min(88vw, 600px); }
+@media (min-width: 1100px) { .proj { flex-basis: 600px; } }
+.proj .shot { height: 100%; }
+.proj .shot-frame { height: 100%; }
+.proj .shot-frame .img-frame { height: 100%; }
+.veil {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none;
+  padding: 72px clamp(14px, 2vw, 22px) clamp(14px, 2vw, 20px); color: #fff; border-radius: 0 0 11px 11px;
+  background: linear-gradient(to top, rgba(14, 10, 20, .94) 0%, rgba(14, 10, 20, .86) 55%, rgba(14, 10, 20, 0) 100%);
+  display: grid; gap: 8px;
+}
+.veil a, .veil button { pointer-events: auto; }
+.veil-top { display: flex; align-items: center; gap: 10px; }
+.veil .info-n { background: var(--yellow); color: var(--ink) !important; }
+.veil .status { background: transparent; border-color: rgba(255,255,255,.55); color: #fff; padding: 4px 8px; }
+.veil .status i { border-color: #fff; }
+.veil-title { font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1; letter-spacing: -.03em; }
+.veil-sum { font-size: .85rem; line-height: 1.45; color: rgba(255,255,255,.88); max-width: 48ch;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.veil-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin-top: 4px; }
+.veil-tech { display: flex; gap: 10px; font-size: 1.15rem; color: rgba(255,255,255,.85); }
+.veil-tech li { display: inline-flex; }
+.veil-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.veil .btn { min-height: 38px; padding: 0 14px; font-size: .7rem; box-shadow: 3px 3px 0 var(--ink); border-color: var(--ink); }
+.veil .btn:not(.btn-primary) { background: #fff; color: var(--ink); }
+.proj .shot-tabs { top: 12px; bottom: auto; left: 12px; }
+.proj .shot-tabs button { background: rgba(255,255,255,.92); }
+.proj .shot-tabs button[aria-pressed="true"] { background: var(--ink); }
+@media (max-width: 600px) { .veil { padding-top: 56px; } .veil-links .btn { flex: 1 1 auto; } }
+.proj .img-frame { aspect-ratio: 4 / 3 !important; }
+.veil { padding-top: 56px; }
+@media (max-width: 600px) { .proj .img-frame { aspect-ratio: 4 / 5 !important; } .veil-tech { display: none; } }
