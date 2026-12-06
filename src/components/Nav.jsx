@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { site } from "../data/site.js";
 import { useActiveSection } from "../hooks.js";
 
 const links = [
@@ -7,6 +9,7 @@ const links = [
   { id: "skills", label: "Skills" },
   { id: "journey", label: "Journey" },
 ];
+const socialIcons = { GitHub: FaGithub, LinkedIn: FaLinkedin, X: FaXTwitter };
 const ids = [...links.map((l) => l.id), "contact"];
 
 export default function Nav() {
@@ -25,10 +28,18 @@ export default function Nav() {
   return (
     <header className="nav-shell">
       <nav className="nav" aria-label="Main">
-        <a className="nav-brand" href="#top" onClick={close} aria-label="Aratoluwada Toluwade, back to top">
-          <span className="nav-mark" aria-hidden="true">AT</span>
-          <span className="nav-name">Aratoluwada</span>
-        </a>
+        <ul className="nav-social">
+          {site.socials.map((x) => {
+            const Icon = socialIcons[x.label];
+            return (
+              <li key={x.label}>
+                <a href={x.href} target="_blank" rel="noopener noreferrer" aria-label={`${x.label} (opens in a new tab)`} title={x.label}>
+                  <Icon aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
 
         <ul id="nav-links" className={`nav-links${open ? " is-open" : ""}`}>
           {links.map((l) => (
