@@ -3,84 +3,116 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050607" />
+    <meta name="theme-color" content="#ece8df" />
+    <meta name="color-scheme" content="light" />
+
     <script>
-      // /safeclaim-demo (no trailing slash): if the host falls back to this page, show the demo page in place.
+      // Hosts that send unknown paths to this page still show these pages at their clean URLs.
       (function () {
-        if (!/^\/safeclaim-demo\/?$/.test(location.pathname)) return;
-        fetch("/safeclaim-demo.html").then(function (r) { return r.text(); }).then(function (h) {
-          if (h.indexOf("data-safeclaim-demo") < 0) return;
-          document.open(); document.write(h); document.close();
-        }).catch(function () {});
+        var pages = { "/safeclaim-demo": "/safeclaim-demo.html" };
+        var path = location.pathname.replace(/\/+$/, "");
+        var file = pages[path];
+        if (!file) return;
+        fetch(file)
+          .then(function (r) { return r.text(); })
+          .then(function (h) {
+            if (h.indexOf("data-static-page") < 0) return;
+            document.open(); document.write(h); document.close();
+          })
+          .catch(function () {});
       })();
     </script>
-    <meta name="description" content="Aratoluwada Toluwade — Front-End Developer and Mechatronics Engineering Student building software, hardware and IoT systems." />
-    <title>Aratoluwada: Building systems</title>
-    <script
-  async
-  src="https://www.sabilytics.com/script.js"
-  data-site="u1j52sdyl127"
-  data-domain="aratoluwada.cv"
-></script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Aratoluwada Toluwade",
-  "url": "https://aratoluwada.cv/",
-  "jobTitle": "Front-End Developer",
-  "description": "Front-End Developer and Mechatronics Engineering student building software, hardware, and IoT systems.",
-  "sameAs": [
-    "https://www.linkedin.com/in/aratoluwada-toluwade-64b559350",
-    "https://github.com/Aratoluwada",
-    "https://x.com/TAG_Degen"
-  ],
-  "knowsAbout": [
-    "Front-End Development",
-    "Web Development",
-    "JavaScript",
-    "React",
-    "IoT",
-    "ESP32",
-    "Arduino",
-    "Mechatronics Engineering"
-  ]
-}
-</script>
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://aratoluwada.cv/" />
-<meta
-  property="og:title"
-  content="Aratoluwada Toluwade | Front-End Developer & Mechatronics Engineering Student"
-/>
-<meta
-  property="og:description"
-  content="Front-End Developer and Mechatronics Engineering student building software, hardware, and IoT systems."
-/>
-<meta
-  property="og:image"
-  content="https://aratoluwada.cv/assets/og-image.png"
-/>
-<meta property="og:site_name" content="Aratoluwada Toluwade" />
 
-<!-- X / Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta
-  name="twitter:title"
-  content="Aratoluwada Toluwade | Front-End Developer & Mechatronics Engineering Student"
-/>
-<meta
-  name="twitter:description"
-  content="Front-End Developer and Mechatronics Engineering student building software, hardware, and IoT systems."
-/>
-<meta
-  name="twitter:image"
-  content="https://aratoluwada.cv/assets/og-image.png"
-/>
+    <title>Aratoluwada Toluwade | Frontend Developer and Mechatronics Engineering Student</title>
+    <meta
+      name="description"
+      content="Aratoluwada Toluwade is a frontend developer and Mechatronics Engineering student in Nigeria. He builds interfaces in React and the ESP32 and Arduino systems behind them."
+    />
+    <link rel="canonical" href="https://aratoluwada.cv/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <script
+      async
+      src="https://www.sabilytics.com/script.js"
+      data-site="u1j52sdyl127"
+      data-domain="aratoluwada.cv"
+    ></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aratoluwada Toluwade",
+        "url": "https://aratoluwada.cv/",
+        "image": "https://aratoluwada.cv/assets/og-image.png",
+        "jobTitle": "Front-End Developer",
+        "description": "Front-End Developer and Mechatronics Engineering student building software, hardware, and IoT systems.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Abeokuta",
+          "addressCountry": "NG"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/aratoluwada-toluwade-64b559350",
+          "https://github.com/Aratoluwada",
+          "https://x.com/TAG_Degen"
+        ],
+        "knowsAbout": [
+          "Front-End Development",
+          "Web Development",
+          "JavaScript",
+          "React",
+          "IoT",
+          "ESP32",
+          "Arduino",
+          "Mechatronics Engineering"
+        ]
+      }
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aratoluwada.cv/" />
+    <meta
+      property="og:title"
+      content="Aratoluwada Toluwade | Frontend Developer and Mechatronics Engineering Student"
+    />
+    <meta
+      property="og:description"
+      content="I build interfaces and the machines behind them. Frontend developer and Mechatronics Engineering student in Nigeria."
+    />
+    <meta property="og:image" content="https://aratoluwada.cv/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Aratoluwada Toluwade. I build interfaces and the machines behind them."
+    />
+    <meta property="og:site_name" content="Aratoluwada Toluwade" />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Aratoluwada Toluwade | Frontend Developer and Mechatronics Engineering Student"
+    />
+    <meta
+      name="twitter:description"
+      content="I build interfaces and the machines behind them. Frontend developer and Mechatronics Engineering student in Nigeria."
+    />
+    <meta name="twitter:image" content="https://aratoluwada.cv/assets/og-image.png" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: Georgia, serif; font-size: 1.25rem; padding: 2rem; max-width: 40rem">
+        Aratoluwada Toluwade is a frontend developer and Mechatronics Engineering student in
+        Nigeria. This site needs JavaScript to display. You can reach him at
+        <a href="mailto:aratoluwadatoluwade@gmail.com">aratoluwadatoluwade@gmail.com</a>, on
+        <a href="https://github.com/Aratoluwada">GitHub</a> or on
+        <a href="https://www.linkedin.com/in/aratoluwada-toluwade-64b559350">LinkedIn</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
