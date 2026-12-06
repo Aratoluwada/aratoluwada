@@ -7,25 +7,40 @@ import { projects, projectTech } from "../data/projects.js";
 import { techById } from "../data/stack.js";
 
 // Frontend work leads. The hardware prototype is covered in "Beyond the browser".
-const order = [["royalty"], ["safeclaim"], ["luxecloset"], ["siwes"], ["gridwatch"]];
+const order = [["royalty"], ["chci"], ["tagstudio"], ["mev"], ["safeclaim"], ["siwes"], ["luxecloset"], ["hosted"]];
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 
 function Card({ project }) {
   const [i, setI] = useState(0);
   const m = project.media[i];
-  const live = project.links[0];
-  const tech = projectTech(project);
+  const links = project.links.filter((l) => !l.href.includes("github.com"));
+  const live = links[0];
+  const tech = project.stack;
   return (
     <div className="shot">
-      <a
-        className="shot-frame"
-        href={live.href}
-        data-cursor="View project"
-        {...(live.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-        aria-label={`${live.label}: ${project.title}${live.internal ? "" : " (opens in a new tab)"}`}
-      >
-        <Img key={m.src} src={m.src} alt={m.alt} w={m.w} h={m.h} ratio="4 / 3" fit={m.fit} />
-      </a>
+      {(() => {
+        const body = m ? (
+          <Img key={m.src} src={m.src} alt={m.alt} w={m.w} h={m.h} ratio="4 / 3" fit={m.fit} />
+        ) : (
+          <div className="ph" role="img" aria-label={`Screenshot of ${project.title} coming soon`}>
+            <div className="ph-bar" aria-hidden="true"><i /><i /><i /><span className="mono">{project.placeholder}</span></div>
+            <p className="ph-note mono">Screenshot coming soon</p>
+          </div>
+        );
+        return live ? (
+          <a
+            className="shot-frame"
+            href={live.href}
+            data-cursor="View project"
+            {...(live.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+            aria-label={`${live.label}: ${project.title}${live.internal ? "" : " (opens in a new tab)"}`}
+          >
+            {body}
+          </a>
+        ) : (
+          <div className="shot-frame">{body}</div>
+        );
+      })()}
 
       {project.media.length > 1 && (
         <button
@@ -54,7 +69,7 @@ function Card({ project }) {
             </ul>
           )}
           <div className="veil-links">
-            {project.links.map((l, k) => (
+            {links.map((l, k) => (
               <a
                 key={l.href}
                 className={`btn${k === 0 ? " btn-primary" : ""}`}
