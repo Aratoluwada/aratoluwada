@@ -30,8 +30,10 @@ export default function Marquee({ tone = "purple", kind = "words" }) {
     </ul>
   );
   return (
-    <div className={`marquee marquee-${tone} marquee-${kind}`} role="presentation">
-      <div className="marquee-track">{[0, 1].map(run)}</div>
+    <div className={`marquee-wrap marquee-wrap-${kind}`}>
+      <div className={`marquee marquee-${tone} marquee-${kind}`} role="presentation">
+        <div className="marquee-track">{[0, 1].map(run)}</div>
+      </div>
     </div>
   );
 }
