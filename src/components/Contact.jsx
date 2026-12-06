@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { FaGithub, FaLinkedin, FaXTwitter, FaEnvelope, FaCopy } from "react-icons/fa6";
 import Reveal from "./Reveal.jsx";
 import { site } from "../data/site.js";
+
+const icons = { GitHub: FaGithub, LinkedIn: FaLinkedin, X: FaXTwitter };
 
 export default function Contact() {
   const [copied, setCopied] = useState("");
@@ -26,21 +29,25 @@ export default function Contact() {
 
         <Reveal className="contact-row" style={{ "--d": ".1s" }}>
           <a className="btn btn-primary contact-mail" href={`mailto:${site.email}`}>
+            <FaEnvelope aria-hidden="true" />
             {site.email}
           </a>
-          <button className="btn" type="button" onClick={copy}>Copy email</button>
+          <button className="btn" type="button" onClick={copy} aria-label="Copy email address"><FaCopy aria-hidden="true" /> Copy</button>
           <p className="mono contact-note" role="status" aria-live="polite">{copied}</p>
         </Reveal>
 
         <ul className="contact-links">
-          {site.socials.map((s) => (
+          {site.socials.map((s) => {
+          const Icon = icons[s.label];
+          return (
             <li key={s.label}>
-              <a href={s.href} target="_blank" rel="noopener noreferrer">
-                <span className="display">{s.label}</span>
-                <span className="mono">{s.handle} ↗<span className="sr-only"> (opens in a new tab)</span></span>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (opens in a new tab)`}>
+                {Icon && <Icon className="social-icon" aria-hidden="true" />}
+                <span className="mono">{s.handle} ↗</span>
               </a>
             </li>
-          ))}
+          );
+        })}
         </ul>
       </div>
     </section>

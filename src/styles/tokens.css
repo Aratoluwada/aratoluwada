@@ -13,12 +13,14 @@
   --f-body: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, monospace;
 
+  --r: 14px;
+  --r-sm: 8px;
   --line: 3px;
   --line-thin: 2px;
   --shadow: 6px 6px 0 var(--ink);
   --shadow-sm: 4px 4px 0 var(--ink);
 
   --gutter: clamp(16px, 4vw, 48px);
-  --max: 1320px;
+  --max: 1240px;
   --nav-h: 72px;
 }
