@@ -9,6 +9,14 @@
   --grey: #5f5968;
   --on-dark: #d9ccf0;
 
+  /* supporting accents, used with purpose next to the purple */
+  --yellow: #f6c945;
+  --pink: #f27ba3;
+  --blue: #3560d8;
+  --yellow-t: #fbe9a8;
+  --pink-t: #fbd3e1;
+  --blue-t: #d3defb;
+
   --f-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
   --f-body: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, monospace;
