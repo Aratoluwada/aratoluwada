@@ -399,3 +399,14 @@
 .ph-bar i:nth-child(3) { background: var(--blue); }
 .ph-bar span { margin-left: 8px; color: var(--grey); text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ph-note { position: absolute; left: 7%; top: 26%; color: var(--deep); background: #fff; border: var(--line-thin) dashed var(--ink); border-radius: var(--r-sm); padding: 6px 10px; }
+
+/* ---------- smaller marquee text on phones ---------- */
+@media (max-width: 600px) {
+  .marquee-wrap { padding: 20px 0; }
+  .marquee-tools .marquee-run li { padding: 10px 0; margin-right: 10px; }
+  .tool-pill { gap: 7px; padding: 6px 11px; font-size: .72rem; border-width: 2px; box-shadow: 3px 3px 0 var(--ink); border-radius: 10px; }
+  .tool-pill .ticon { width: 1.3em; height: 1.3em; }
+  .marquee-words .marquee-run li { font-size: 1.1rem; padding: 10px 0; }
+  .marquee-words .marquee-sep { margin: 0 14px; }
+  .marquee { border-block-width: 2px; }
+}
