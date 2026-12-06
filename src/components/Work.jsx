@@ -12,21 +12,16 @@ const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 
 function Card({ project }) {
   const [i, setI] = useState(0);
-  const m = project.media[i];
+  const media = project.phones || project.media;
+  const m = media[i];
   const links = project.links.filter((l) => !l.href.includes("github.com"));
   const live = links[0];
   const tech = project.stack;
   return (
     <div className="shot">
       {(() => {
-        const body = project.phones ? (
-          <div className="phones" aria-label={`${project.title} on a phone`}>
-            {project.phones.map((x) => (
-              <Img key={x.src} src={x.src} alt={x.alt} w={x.w} h={x.h} ratio={`${x.w} / ${x.h}`} fit="top" />
-            ))}
-          </div>
-        ) : m ? (
-          <Img key={m.src} src={m.src} alt={m.alt} w={m.w} h={m.h} ratio="4 / 3" fit={m.fit} />
+        const body = m ? (
+          <Img key={m.src} src={m.src} alt={m.alt} w={m.w} h={m.h} ratio="4 / 3" fit={m.fit || "top"} />
         ) : (
           <div className="ph" role="img" aria-label={`Screenshot of ${project.title} coming soon`}>
             <div className="ph-bar" aria-hidden="true"><i /><i /><i /><span className="mono">{project.placeholder}</span></div>
@@ -48,15 +43,15 @@ function Card({ project }) {
         );
       })()}
 
-      {project.media.length > 1 && (
+      {media.length > 1 && (
         <button
           type="button"
           className="shot-more"
-          onClick={() => setI((i + 1) % project.media.length)}
-          aria-label={`Show next screenshot of ${project.title}, ${i + 1} of ${project.media.length}`}
+          onClick={() => setI((i + 1) % media.length)}
+          aria-label={`Show next screenshot of ${project.title}, ${i + 1} of ${media.length}`}
         >
           <FaImages aria-hidden="true" />
-          <span className="mono" aria-hidden="true">{i + 1}/{project.media.length}</span>
+          <span className="mono" aria-hidden="true">{i + 1}/{media.length}</span>
         </button>
       )}
 
