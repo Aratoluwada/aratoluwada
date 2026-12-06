@@ -23,11 +23,6 @@ export default function Hero() {
       </div>
 
       <div className="wrap hero-inner">
-        <p className="tag mono">
-          <span className="pulse" aria-hidden="true" />
-          Frontend developer / Creative web builder
-        </p>
-
         <h1 id="hero-name" className="hero-name display" aria-label="Aratoluwada Toluwade">
           <span className="line l1" aria-hidden="true">
             <Letters word="ARATOLUWADA" start={0} />

@@ -410,3 +410,19 @@
   .marquee-words .marquee-sep { margin: 0 14px; }
   .marquee { border-block-width: 2px; }
 }
+
+/* ---------- nav: social icons ---------- */
+.nav-social { display: flex; align-items: center; gap: 2px; padding: 5px; background: var(--white); border: var(--line-thin) solid var(--ink); border-radius: var(--r-sm); box-shadow: var(--shadow-sm); }
+.nav-social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; border: var(--line-thin) solid transparent; font-size: 1.15rem; text-decoration: none; }
+@media (hover: hover) { .nav-social a:hover { background: var(--yellow); border-color: var(--ink); } }
+/* desktop: menu on the left, icons on the right */
+.nav-links { order: 1; }
+.nav-social { order: 2; }
+.nav-toggle { order: 3; }
+@media (max-width: 820px) {
+  /* phone: icons on the left, menu button stays on the right */
+  .nav-social { order: 1; }
+  .nav-toggle { order: 2; }
+  .nav-links { order: 3; }
+}
+.hero { padding-top: calc(var(--nav-h) + clamp(28px, 5vw, 56px)); }
