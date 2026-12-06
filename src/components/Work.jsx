@@ -7,7 +7,7 @@ import { projects, projectTech } from "../data/projects.js";
 import { techById } from "../data/stack.js";
 
 // Frontend work leads. The hardware prototype is covered in "Beyond the browser".
-const order = [["royalty"], ["chci"], ["tagstudio"], ["mev"], ["vio"], ["safeclaim"], ["siwes"], ["luxecloset"]];
+const order = [["vio"], ["mev"], ["royalty"], ["chci"], ["tagstudio"], ["safeclaim"], ["siwes"], ["luxecloset"]];
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 
 function Card({ project }) {
@@ -19,7 +19,13 @@ function Card({ project }) {
   return (
     <div className="shot">
       {(() => {
-        const body = m ? (
+        const body = project.phones ? (
+          <div className="phones" aria-label={`${project.title} on a phone`}>
+            {project.phones.map((x) => (
+              <Img key={x.src} src={x.src} alt={x.alt} w={x.w} h={x.h} ratio={`${x.w} / ${x.h}`} fit="top" />
+            ))}
+          </div>
+        ) : m ? (
           <Img key={m.src} src={m.src} alt={m.alt} w={m.w} h={m.h} ratio="4 / 3" fit={m.fit} />
         ) : (
           <div className="ph" role="img" aria-label={`Screenshot of ${project.title} coming soon`}>

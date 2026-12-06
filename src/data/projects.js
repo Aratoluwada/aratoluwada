@@ -64,7 +64,7 @@ export const projects = [
     summary:
       "A fact-checking tool for Nigeria. It checks public-health scares, loan-app claims and benefit announcements against official circulars and gazettes, and shows the passage it relied on.",
     stack: [],
-    links: [{ label: "Watch the demo", href: "/safeclaim-demo", internal: true }],
+    links: [{ label: "Visit the site", href: "https://safeclaim.vercel.app" }],
     media: [
       {
         caption: "Home",
@@ -123,7 +123,11 @@ export const projects = [
     stack: [],
     links: [{ label: "Visit the site", href: "https://cityharvestchurchabk.vercel.app" }],
     media: [],
-    placeholder: "cityharvestchurchabk.vercel.app",
+    phones: [
+      { src: work("chci-m1"), w: 540, h: 1000, alt: "The City Harvest Church home page on a phone." },
+      { src: work("chci-m2"), w: 540, h: 1000, alt: "Photo cards on the City Harvest Church website on a phone." },
+      { src: work("chci-m3"), w: 540, h: 1000, alt: "The City Harvest Church music page on a phone, with lyrics search." },
+    ],
   },
   {
     id: "tagstudio",
@@ -136,7 +140,10 @@ export const projects = [
     stack: [],
     links: [{ label: "Visit the site", href: "https://tagstudio.tech" }],
     media: [],
-    placeholder: "tagstudio.tech",
+    phones: [
+      { src: work("tag-m1"), w: 540, h: 1000, alt: "The TAG Studio home page on a phone, headline We build what should exist." },
+      { src: work("tag-m2"), w: 540, h: 1000, alt: "The TAG Studio selected work page on a phone." },
+    ],
   },
   {
     id: "mev",
@@ -149,7 +156,11 @@ export const projects = [
     stack: [],
     links: [{ label: "Visit the site", href: "https://mev-gamma.vercel.app" }],
     media: [],
-    placeholder: "mev-gamma.vercel.app",
+    phones: [
+      { src: work("mev-m1"), w: 540, h: 1000, alt: "The MEV home page on a phone, headline Know what the records say." },
+      { src: work("mev-m2"), w: 540, h: 1000, alt: "The MEV registry specimen card on a phone, marked demo data." },
+      { src: work("mev-m3"), w: 540, h: 1000, alt: "MEV feature cards on a phone, including cloned registration number flagging." },
+    ],
   },
   {
     id: "vio",
@@ -162,7 +173,11 @@ export const projects = [
     stack: ["react", "vite", "js"],
     links: [{ label: "Visit the site", href: "http://102.209.46.226/" }],
     media: [],
-    placeholder: "102.209.46.226",
+    phones: [
+      { src: work("vio-m1"), w: 540, h: 1000, alt: "The VIO home page on a phone, headline Every student deserves to be listened to." },
+      { src: work("vio-m2"), w: 540, h: 1000, alt: "The VIO statuses section on a phone, explaining Collecting, Held, Cleared and Published." },
+      { src: work("vio-m3"), w: 540, h: 1000, alt: "The VIO sign-in call to action on a phone." },
+    ],
   },
   {
     id: "royalty",
