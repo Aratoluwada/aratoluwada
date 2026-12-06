@@ -10,10 +10,11 @@ import { techById } from "../data/stack.js";
 const order = [["royalty"], ["safeclaim"], ["luxecloset"], ["siwes"], ["gridwatch"]];
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 
-function Shot({ project, ratio }) {
+function Card({ project, n }) {
   const [i, setI] = useState(0);
   const m = project.media[i];
   const live = project.links[0];
+  const tech = projectTech(project);
   return (
     <div className="shot">
       <a
@@ -23,8 +24,9 @@ function Shot({ project, ratio }) {
         {...(live.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
         aria-label={`${live.label}: ${project.title}${live.internal ? "" : " (opens in a new tab)"}`}
       >
-        <Img key={m.src} src={m.src} alt={m.alt} w={m.w} h={m.h} ratio={ratio} fit={m.fit} />
+        <Img key={m.src} src={m.src} alt={m.alt} w={m.w} h={m.h} ratio="4 / 3" fit={m.fit} />
       </a>
+
       {project.media.length > 1 && (
         <div className="shot-tabs" role="group" aria-label={`${project.title} screens`}>
           {project.media.map((x, k) => (
@@ -34,47 +36,45 @@ function Shot({ project, ratio }) {
           ))}
         </div>
       )}
-    </div>
-  );
-}
 
-function Info({ project, n }) {
-  const tech = projectTech(project);
-  return (
-    <div className="info">
-      <p className="info-top mono">
-        <span className="info-n">{String(n).padStart(2, "0")}</span>
-        <span className={`status status-${project.status.kind}`}>
-          <i aria-hidden="true" />
-          {project.status.label}
-          {project.progress ? ` · ${project.progress}% built` : ""}
-        </span>
-      </p>
-      <h3 className="info-title display">{project.title}</h3>
-      <p className="info-kind mono">{project.kind}</p>
-      <p className="info-sum">{project.summary}</p>
-      <p className="info-role"><span className="mono">Role</span>{project.role}</p>
-      {tech.length > 0 && (
-        <ul className="info-tech" aria-label="Technologies">
-          {tech.map((t) => (
-            <li className="chip" key={t}><TechIcon id={t} label={techById[t].name} />{techById[t].name}</li>
-          ))}
-        </ul>
-      )}
-      <div className="info-links">
-        {project.links.map((l, k) => (
-          <a
-            key={l.href}
-            className={`btn${k === 0 ? " btn-primary" : ""}`}
-            href={l.href}
-            {...(l.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-          >
-            {l.href.includes("github.com") && <FaGithub aria-hidden="true" />}
-            {l.label}
-            {!l.internal && <span className="sr-only"> (opens in a new tab)</span>}
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
+      <div className="veil">
+        <p className="veil-top mono">
+          <span className="info-n">{String(n).padStart(2, "0")}</span>
+          <span className={`status status-${project.status.kind}`}>
+            <i aria-hidden="true" />
+            {project.status.label}
+            {project.progress ? ` · ${project.progress}% built` : ""}
+          </span>
+        </p>
+        <h3 className="veil-title display">{project.title}</h3>
+        <p className="veil-sum">{project.summary}</p>
+        <div className="veil-foot">
+          {tech.length > 0 && (
+            <ul className="veil-tech" aria-label="Technologies">
+              {tech.map((t) => (
+                <li key={t} title={techById[t].name}>
+                  <TechIcon id={t} label={techById[t].name} />
+                  <span className="sr-only">{techById[t].name}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="veil-links">
+            {project.links.map((l, k) => (
+              <a
+                key={l.href}
+                className={`btn${k === 0 ? " btn-primary" : ""}`}
+                href={l.href}
+                {...(l.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              >
+                {l.href.includes("github.com") && <FaGithub aria-hidden="true" />}
+                {l.label}
+                {!l.internal && <span className="sr-only"> (opens in a new tab)</span>}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -141,8 +141,7 @@ export default function Work() {
           const p = byId[id];
           return (
             <li className="proj" key={id} id={`project-${id}`}>
-              <Shot project={p} ratio="16 / 9" />
-              <Info project={p} n={idx + 1} />
+              <Card project={p} n={idx + 1} />
             </li>
           );
         })}
