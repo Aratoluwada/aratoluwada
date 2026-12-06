@@ -17,7 +17,7 @@ export const site = {
       handle: "aratoluwada-toluwade",
       href: "https://www.linkedin.com/in/aratoluwada-toluwade-64b559350",
     },
-    { label: "X", handle: "@TAG_Degen", href: "https://x.com/TAG_Degen" },
+    { label: "X", handle: "@aratoluwada_", href: "https://x.com/aratoluwada_" },
   ],
 };
 
