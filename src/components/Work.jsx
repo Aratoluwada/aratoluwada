@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { FaGithub } from "react-icons/fa6";
+import { useEffect, useRef, useState } from "react";
+import { FaArrowLeft, FaArrowRight, FaGithub } from "react-icons/fa6";
 import TechIcon from "./TechIcon.jsx";
 import Img from "./Img.jsx";
 import Reveal from "./Reveal.jsx";
@@ -7,13 +7,7 @@ import { projects, projectTech } from "../data/projects.js";
 import { techById } from "../data/stack.js";
 
 // Frontend work leads. The hardware prototype is covered in "Beyond the browser".
-const order = [
-  ["royalty", "feature"],
-  ["safeclaim", "half"],
-  ["luxecloset", "half-b"],
-  ["siwes", "wide"],
-  ["gridwatch", "compact"],
-];
+const order = [["royalty"], ["safeclaim"], ["luxecloset"], ["siwes"], ["gridwatch"]];
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 
 function Shot({ project, ratio }) {
@@ -87,30 +81,76 @@ function Info({ project, n }) {
 }
 
 export default function Work() {
+  const rail = useRef(null);
+  const [pos, setPos] = useState({ i: 0, start: true, end: false, pct: 0 });
+
+  const update = () => {
+    const el = rail.current;
+    if (!el) return;
+    const card = el.querySelector(".proj");
+    const step = card ? card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0) : 1;
+    const max = el.scrollWidth - el.clientWidth;
+    setPos({
+      i: Math.min(order.length - 1, Math.round(el.scrollLeft / step)),
+      start: el.scrollLeft < 4,
+      end: el.scrollLeft > max - 4,
+      pct: max > 0 ? (el.scrollLeft / max) * 100 : 0,
+    });
+  };
+
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const go = (dir) => {
+    const el = rail.current;
+    const card = el.querySelector(".proj");
+    const step = card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0);
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
   return (
     <section id="work" className="work" aria-labelledby="work-title">
       <div className="wrap">
-        <Reveal className="sec-head">
-          <p className="mono sec-n">01 / Selected work</p>
-          <h2 id="work-title" className="display sec-title">
-            Things I've <span className="outline">built</span>
-            <span className="hl">.</span>
-          </h2>
+        <Reveal className="sec-head work-head">
+          <div>
+            <p className="mono sec-n">01 / Selected work</p>
+            <h2 id="work-title" className="display sec-title">
+              Things I've <span className="outline">built</span>
+              <span className="hl">.</span>
+            </h2>
+          </div>
+          <div className="rail-ctrl">
+            <p className="mono rail-count" aria-live="polite">
+              {String(pos.i + 1).padStart(2, "0")} / {String(order.length).padStart(2, "0")}
+            </p>
+            <button type="button" className="btn rail-btn" onClick={() => go(-1)} disabled={pos.start} aria-label="Previous project">
+              <FaArrowLeft aria-hidden="true" />
+            </button>
+            <button type="button" className="btn btn-primary rail-btn" onClick={() => go(1)} disabled={pos.end} aria-label="Next project">
+              <FaArrowRight aria-hidden="true" />
+            </button>
+          </div>
         </Reveal>
+      </div>
 
-        <div className="work-list">
-          {order.map(([id, layout], idx) => {
-            const p = byId[id];
-            const m0 = p.media[0];
-            const ratio = layout === "feature" ? "16 / 9" : layout === "compact" ? "4 / 3" : `${m0.w} / ${m0.h}`;
-            return (
-              <Reveal as="article" className={`proj proj-${layout}`} key={id} id={`project-${id}`}>
-                <Shot project={p} ratio={ratio} />
-                <Info project={p} n={idx + 1} />
-              </Reveal>
-            );
-          })}
-        </div>
+      <ul className="rail" ref={rail} onScroll={update} tabIndex={0} aria-label="Projects, scroll sideways">
+        {order.map(([id], idx) => {
+          const p = byId[id];
+          return (
+            <li className="proj" key={id} id={`project-${id}`}>
+              <Shot project={p} ratio="16 / 9" />
+              <Info project={p} n={idx + 1} />
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="wrap">
+        <div className="rail-bar" aria-hidden="true"><i style={{ width: `${Math.max(12, pos.pct)}%` }} /></div>
+        <p className="rail-hint mono">Swipe or use the arrows to see more →</p>
       </div>
     </section>
   );
