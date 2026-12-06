@@ -22,7 +22,7 @@ ul, ol { padding: 0; list-style: none; }
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
 
 .mono { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
-.display { font-family: var(--f-display); font-weight: 700; line-height: .92; letter-spacing: -.035em; text-transform: uppercase; }
+.display { font-family: var(--f-display); font-weight: 800; line-height: 1; letter-spacing: -.035em; text-transform: uppercase; }
 .outline { color: transparent; -webkit-text-stroke: var(--line) var(--ol, var(--ink)); }
 .hl { color: var(--purple); }
 
