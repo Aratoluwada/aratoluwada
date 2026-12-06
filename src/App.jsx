@@ -24,7 +24,7 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <Marquee />
+        <Marquee kind="tools" />
         <Work />
         <About />
         <Skills />
