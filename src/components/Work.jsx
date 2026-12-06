@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { FaGithub } from "react-icons/fa6";
+import TechIcon from "./TechIcon.jsx";
 import Img from "./Img.jsx";
 import Reveal from "./Reveal.jsx";
 import { projects, projectTech } from "../data/projects.js";
@@ -61,7 +63,7 @@ function Info({ project, n }) {
       {tech.length > 0 && (
         <ul className="info-tech" aria-label="Technologies">
           {tech.map((t) => (
-            <li className="chip" key={t}>{techById[t].name}</li>
+            <li className="chip" key={t}><TechIcon id={t} label={techById[t].name} />{techById[t].name}</li>
           ))}
         </ul>
       )}
@@ -73,6 +75,7 @@ function Info({ project, n }) {
             href={l.href}
             {...(l.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
           >
+            {l.href.includes("github.com") && <FaGithub aria-hidden="true" />}
             {l.label}
             {!l.internal && <span className="sr-only"> (opens in a new tab)</span>}
             <span aria-hidden="true">↗</span>

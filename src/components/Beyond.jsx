@@ -1,3 +1,4 @@
+import TechIcon from "./TechIcon.jsx";
 import Reveal from "./Reveal.jsx";
 
 export default function Beyond() {
@@ -14,8 +15,8 @@ export default function Beyond() {
               dashboard, and a phone-controlled beverage dispenser prototype are where the two meet.
             </p>
             <ul className="beyond-tags" aria-label="Related topics">
-              {["Embedded systems", "IoT", "ESP32", "Arduino", "C++"].map((t) => (
-                <li className="chip" key={t}>{t}</li>
+              {[["Embedded systems", ""], ["IoT", ""], ["ESP32", "esp32"], ["Arduino", "arduino"], ["C++", "cpp"]].map(([t, id]) => (
+                <li className="chip" key={t}>{id && <TechIcon id={id} />}{t}</li>
               ))}
             </ul>
           </div>

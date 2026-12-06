@@ -1,3 +1,4 @@
+import TechIcon from "./TechIcon.jsx";
 import Reveal from "./Reveal.jsx";
 
 const groups = [
@@ -5,6 +6,7 @@ const groups = [
     n: "01",
     title: "Frontend development",
     items: ["React", "JavaScript", "HTML5", "CSS3", "Responsive web development"],
+    icons: ["react", "js", "html", "css"],
   },
   {
     n: "02",
@@ -21,6 +23,7 @@ const groups = [
     n: "03",
     title: "Tools and workflow",
     items: ["Git", "GitHub", "Vite", "Bootstrap", "Firebase"],
+    icons: ["git", "github", "vite", "bootstrap", "firebase"],
   },
 ];
 
@@ -41,8 +44,11 @@ export default function Skills() {
               <span className="skill-n display" aria-hidden="true">{g.n}</span>
               <h3 className="skill-title display">{g.title}</h3>
               <ul className="skill-items">
-                {g.items.map((t) => (
-                  <li key={t}>{t}</li>
+                {g.items.map((t, k) => (
+                  <li key={t}>
+                    {g.icons?.[k] ? <TechIcon id={g.icons[k]} /> : <span className="ticon ticon-dash" aria-hidden="true" />}
+                    {t}
+                  </li>
                 ))}
               </ul>
             </Reveal>
