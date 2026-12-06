@@ -7,7 +7,7 @@ import { projects, projectTech } from "../data/projects.js";
 import { techById } from "../data/stack.js";
 
 // Frontend work leads. The hardware prototype is covered in "Beyond the browser".
-const order = [["royalty"], ["chci"], ["tagstudio"], ["mev"], ["safeclaim"], ["siwes"], ["luxecloset"], ["hosted"]];
+const order = [["royalty"], ["chci"], ["tagstudio"], ["mev"], ["vio"], ["safeclaim"], ["siwes"], ["luxecloset"]];
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 
 function Card({ project }) {
