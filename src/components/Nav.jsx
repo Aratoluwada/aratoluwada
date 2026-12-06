@@ -1,73 +1,60 @@
 import { useEffect, useState } from "react";
-import { site, sections } from "../data/site.js";
-import { useActiveSection, useScrolled } from "../hooks.js";
+import { useActiveSection } from "../hooks.js";
 
-const ids = sections.map((s) => s.id);
+const links = [
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "journey", label: "Journey" },
+];
+const ids = [...links.map((l) => l.id), "contact"];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const scrolled = useScrolled();
   const active = useActiveSection(ids);
 
   useEffect(() => {
-    document.body.classList.toggle("menu-open", open);
-    const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.classList.remove("menu-open");
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   const close = () => setOpen(false);
 
   return (
-    <header className={`nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
-      <div className="wrap nav-inner">
-        <a className="wordmark" href="#top" onClick={close} aria-label={`${site.name}, home`}>
-          Aratoluwada <em>Toluwade</em>
+    <header className="nav-shell">
+      <nav className="nav" aria-label="Main">
+        <a className="nav-brand" href="#top" onClick={close} aria-label="Aratoluwada Toluwade, back to top">
+          <span className="nav-mark" aria-hidden="true">AT</span>
+          <span className="nav-name">Aratoluwada</span>
         </a>
 
+        <ul id="nav-links" className={`nav-links${open ? " is-open" : ""}`}>
+          {links.map((l) => (
+            <li key={l.id}>
+              <a href={`#${l.id}`} onClick={close} aria-current={active === l.id ? "true" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li className="nav-cta-item">
+            <a className="btn btn-primary nav-cta" href="#contact" onClick={close}>
+              Contact
+            </a>
+          </li>
+        </ul>
+
         <button
+          className="nav-toggle"
           type="button"
-          className="menu-toggle"
           aria-expanded={open}
-          aria-controls="site-menu"
+          aria-controls="nav-links"
           onClick={() => setOpen((o) => !o)}
         >
           {open ? "Close" : "Menu"}
         </button>
-
-        <nav id="site-menu" className="nav-links" aria-label="Primary">
-          <ul>
-            <li>
-              <a href="#top" onClick={close} aria-current={active === "" ? "location" : undefined}>
-                Home
-              </a>
-            </li>
-            {sections.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  onClick={close}
-                  aria-current={active === s.id ? "location" : undefined}
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-            {site.resumeUrl && (
-              <li>
-                <a href={site.resumeUrl} target="_blank" rel="noreferrer noopener">
-                  Resume
-                </a>
-              </li>
-            )}
-          </ul>
-        </nav>
-      </div>
+      </nav>
     </header>
   );
 }

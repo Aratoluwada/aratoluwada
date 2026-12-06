@@ -1,55 +1,49 @@
 import Reveal from "./Reveal.jsx";
 
+const facts = [
+  ["Based in", "Abeokuta, Nigeria"],
+  ["Studying", "Mechatronics Engineering, FUNAAB"],
+  ["Works in", "React and JavaScript"],
+  ["Also", "Graphic design, since 2023"],
+];
+
 export default function About() {
   return (
-    <section id="about" className="section" aria-labelledby="about-title">
-      <div className="wrap section-grid">
-        <p className="label section-label">01 / About</p>
+    <section id="about" className="about on-dark" aria-labelledby="about-title">
+      <div className="wrap about-grid">
+        <Reveal className="about-head">
+          <p className="mono sec-n">02 / About</p>
+          <h2 id="about-title" className="display about-title">
+            Design minded.<br />
+            <span className="outline">Development</span> driven.
+          </h2>
+        </Reveal>
 
-        <div className="section-body">
-          <Reveal>
-            <h2 id="about-title" className="pull">
-              I like building things that sit between the screen and the real world.
-            </h2>
-          </Reveal>
+        <Reveal className="about-copy" style={{ "--d": ".1s" }}>
+          <p>
+            I'm a frontend developer, and I study Mechatronics Engineering at FUNAAB. I like the
+            moment in a project when a design stops being a picture and starts to behave: a layout
+            that holds up on a phone, a form that says what went wrong, a small detail that makes an
+            interface feel considered.
+          </p>
+          <p>
+            I mostly work in React and JavaScript. I started out making graphics, so I care about
+            spacing, type and colour as much as the code behind them.
+          </p>
+          <p>
+            I learn by building, breaking and debugging until it works. Right now I'm interning at
+            SQI College of ICT, on front-end work.
+          </p>
+        </Reveal>
 
-          <div className="about-cols">
-            <Reveal className="prose">
-              <p>
-                I'm studying Mechatronics Engineering at the Federal University of Agriculture,
-                Abeokuta, and I work as a frontend developer, mostly in React and JavaScript.
-              </p>
-              <p>
-                What keeps me interested is the point where the two meet: an ESP32 sending solar
-                readings to a dashboard, a phone controlling a dispenser, a school website with a
-                registration form. I'm curious about IoT, electronics and AI, and I like products
-                that solve real problems.
-              </p>
-              <p>
-                I learn by making things, breaking them, and debugging until they work.
-              </p>
-            </Reveal>
-
-            <Reveal as="dl" className="facts">
-              <div>
-                <dt>Studying</dt>
-                <dd>Mechatronics Engineering, FUNAAB</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>Frontend development, embedded systems, IoT</dd>
-              </div>
-              <div>
-                <dt>Works in</dt>
-                <dd>React, JavaScript, C++ for ESP32 and Arduino</dd>
-              </div>
-              <div>
-                <dt>Based in</dt>
-                <dd>Nigeria</dd>
-              </div>
-            </Reveal>
-          </div>
-        </div>
+        <Reveal as="dl" className="about-facts" style={{ "--d": ".2s" }}>
+          {facts.map(([k, v], i) => (
+            <div key={k} className={`fact fact-${i}`}>
+              <dt className="mono">{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

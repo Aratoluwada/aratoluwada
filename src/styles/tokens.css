@@ -1,68 +1,24 @@
-/* =========================================================
-   Design tokens
-   One light theme. Bone paper, near-black ink, one copper accent,
-   and a deep green used only for "live" status.
-   ========================================================= */
-
 :root {
-  color-scheme: light;
+  --purple: #7041c7;
+  --deep: #452080;
+  --lav: #e8dcfa;
+  --lav-soft: #f4eefc;
+  --pale: #ede4f8;
+  --ink: #17131d;
+  --white: #ffffff;
+  --grey: #5f5968;
+  --on-dark: #d9ccf0;
 
-  /* Surfaces */
-  --paper: #ece8df;
-  --paper-sunk: #e2ddd1;
-  --night: #14181a;
+  --f-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --f-body: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Text */
-  --ink: #14181a;
-  --ink-soft: #3a4144;
-  --ink-mute: #535b5e;
-  --on-night: #ece8df;
-  --on-night-mute: #a7afae;
+  --line: 3px;
+  --line-thin: 2px;
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
 
-  /* Accent and status */
-  --copper: #9a4119;
-  --copper-on-night: #e4915f;
-  --patina: #276b58;
-
-  /* Lines */
-  --rule: #b9b3a6;
-  --rule-strong: #14181a;
-  --rule-night: #3a4144;
-
-  /* Type families */
-  --f-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
-  --f-body: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
-  /* Type scale (fluid) */
-  --t-hero: clamp(2.6rem, 1.3rem + 5.6vw, 5.75rem);
-  --t-h2: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem);
-  --t-pull: clamp(1.7rem, 1.1rem + 2.4vw, 3rem);
-  --t-h3: clamp(1.5rem, 1.25rem + 1vw, 2.15rem);
-  --t-lead: clamp(1.1rem, 1.03rem + 0.35vw, 1.3rem);
-  --t-body: 1.0625rem;
-  --t-small: 0.9rem;
-  --t-label: 0.75rem;
-
-  /* Spacing (4px base) */
-  --s-1: 0.25rem;
-  --s-2: 0.5rem;
-  --s-3: 0.75rem;
-  --s-4: 1rem;
-  --s-5: 1.5rem;
-  --s-6: 2rem;
-  --s-7: 3rem;
-  --s-8: 4.5rem;
-  --s-9: 7rem;
-
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --page: 1280px;
-  --nav-h: 4.5rem;
-  --nav-h-small: 3.5rem;
-
-  /* Shape: square. Hairlines instead of shadows. */
-  --radius: 0;
-  --line: 1px;
-
-  --focus: 2px solid var(--copper);
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1320px;
+  --nav-h: 72px;
 }
