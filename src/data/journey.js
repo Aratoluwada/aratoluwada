@@ -24,6 +24,11 @@ export const journey = [
     link: { label: "Read the report site", href: "https://aratoluwada-siwes.vercel.app/" },
   },
   {
+    when: "Jun 2026",
+    title: "Intern at SQI College of ICT",
+    body: "Working on front-end development and Node.js.",
+  },
+  {
     when: "Oct 2026",
     title: "SafeClaim AI hackathon submission",
     body: "Built a fact-checking web app and recorded a demo for the submission.",
