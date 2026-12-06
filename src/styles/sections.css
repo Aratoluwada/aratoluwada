@@ -426,3 +426,9 @@
   .nav-links { order: 3; }
 }
 .hero { padding-top: calc(var(--nav-h) + clamp(28px, 5vw, 56px)); }
+
+/* ---------- hero intro: plain text, no box ---------- */
+.hero-intro { background: none; color: var(--ink); border: 0; border-radius: 0; box-shadow: none; padding: 0; max-width: 640px;
+  font: 600 clamp(1.05rem, 1.9vw, 1.4rem)/1.4 var(--f-display); }
+.hero-tech li:nth-child(n) { color: var(--deep); }
+.hero-tech li .ticon { color: var(--purple); }
