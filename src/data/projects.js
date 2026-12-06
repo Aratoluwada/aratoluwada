@@ -12,6 +12,7 @@ const work = (name) => `/assets/work/${name}.webp`;
 export const projects = [
   {
     id: "gridwatch",
+    role: "Built the dashboard and the ESP32 firmware that feeds it.",
     title: "Gridwatch",
     kind: "IoT solar monitoring",
     categories: ["hardware", "software"],
@@ -55,6 +56,7 @@ export const projects = [
   },
   {
     id: "safeclaim",
+    role: "Built for a hackathon submission, with a recorded demo.",
     title: "SafeClaim AI",
     kind: "Civic fact-checking web app",
     categories: ["software"],
@@ -89,6 +91,7 @@ export const projects = [
   },
   {
     id: "luxecloset",
+    role: "Personal project, still being built.",
     title: "LuxeCloset",
     kind: "Outfit and laundry tracker",
     categories: ["software"],
@@ -111,6 +114,7 @@ export const projects = [
   },
   {
     id: "royalty",
+    role: "Started as the school's graphic designer, then built the website and its registration flow.",
     title: "Royalty Hall Schools",
     kind: "School website with online registration",
     categories: ["software"],
@@ -151,6 +155,7 @@ export const projects = [
   },
   {
     id: "siwes",
+    role: "Designed and built it myself to present my SIWES report.",
     title: "SIWES Highlights",
     kind: "Technical report website",
     categories: ["software"],

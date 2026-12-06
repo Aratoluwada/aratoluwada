@@ -1,66 +1,46 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import Reveal from "./Reveal.jsx";
 import { site } from "../data/site.js";
 
 export default function Contact() {
-  const [copied, setCopied] = useState("idle");
-  const timer = useRef(null);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
-
+  const [copied, setCopied] = useState("");
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(site.email);
-      setCopied("done");
+      setCopied("Email copied");
     } catch {
-      setCopied("failed");
+      setCopied("Copy failed. Select the address instead.");
     }
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied("idle"), 2400);
+    setTimeout(() => setCopied(""), 2500);
   };
 
   return (
-    <section id="contact" className="contact" aria-labelledby="contact-title">
+    <section id="contact" className="contact on-dark" aria-labelledby="contact-title">
       <div className="wrap">
-        <p className="label">05 / Contact</p>
+        <Reveal>
+          <p className="mono sec-n">06 / Contact</p>
+          <h2 id="contact-title" className="display contact-title">
+            Let's build <span className="outline">something</span> interesting.
+          </h2>
+        </Reveal>
 
-        <h2 id="contact-title">Have something to build? Let's talk.</h2>
-
-        <p className="lead">
-          I'm glad to hear about projects, collaborations and ideas, especially where software meets
-          hardware.
-        </p>
-
-        <div className="contact-mail">
-          <a className="mail-link" href={`mailto:${site.email}`}>
+        <Reveal className="contact-row" style={{ "--d": ".1s" }}>
+          <a className="btn btn-primary contact-mail" href={`mailto:${site.email}`}>
             {site.email}
           </a>
-          <button type="button" className="btn btn-on-dark" onClick={copy}>
-            {copied === "done" ? "Copied" : "Copy email"}
-          </button>
-          <span className="sr-only" role="status" aria-live="polite">
-            {copied === "done" && "Email address copied."}
-            {copied === "failed" && "Could not copy. Select the address and copy it by hand."}
-          </span>
-        </div>
+          <button className="btn" type="button" onClick={copy}>Copy email</button>
+          <p className="mono contact-note" role="status" aria-live="polite">{copied}</p>
+        </Reveal>
 
         <ul className="contact-links">
           {site.socials.map((s) => (
             <li key={s.label}>
-              <a href={s.href} target="_blank" rel="noreferrer noopener">
-                <span>{s.label}</span>
-                <span className="contact-handle">{s.handle}</span>
-                <span className="sr-only"> (opens in a new tab)</span>
+              <a href={s.href} target="_blank" rel="noopener noreferrer">
+                <span className="display">{s.label}</span>
+                <span className="mono">{s.handle} ↗<span className="sr-only"> (opens in a new tab)</span></span>
               </a>
             </li>
           ))}
-          {site.resumeUrl && (
-            <li>
-              <a href={site.resumeUrl} target="_blank" rel="noreferrer noopener">
-                <span>Resume</span>
-                <span className="contact-handle">PDF</span>
-              </a>
-            </li>
-          )}
         </ul>
       </div>
     </section>
