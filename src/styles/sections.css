@@ -379,3 +379,13 @@
 .marquee-words { transform: rotate(2deg); box-shadow: 0 6px 0 var(--ink); }
 .marquee-light { border-top: var(--line) solid var(--ink); }
 @media (max-width: 600px) { .marquee-tools { transform: rotate(-3deg); } .marquee-words { transform: rotate(2.5deg); } }
+
+/* ---------- plainer project overlay ---------- */
+.veil { gap: 6px; padding-top: 48px; background: linear-gradient(to top, rgba(14, 10, 20, .94) 0%, rgba(14, 10, 20, .8) 55%, rgba(14, 10, 20, 0) 100%); }
+.veil-sum { -webkit-line-clamp: 1; font-size: .82rem; }
+.shot-more {
+  position: absolute; top: 12px; right: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px;
+  background: rgba(255, 255, 255, .95); color: var(--ink); border: var(--line-thin) solid var(--ink); border-radius: var(--r-sm); box-shadow: 2px 2px 0 var(--ink);
+}
+@media (hover: hover) { .shot-more:hover { background: var(--yellow); } }
+.shot-more:active { transform: translate(2px, 2px); box-shadow: none; }

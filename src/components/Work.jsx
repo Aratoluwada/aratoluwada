@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FaArrowLeft, FaArrowRight, FaGithub } from "react-icons/fa6";
+import { FaArrowLeft, FaArrowRight, FaGithub, FaImages } from "react-icons/fa6";
 import TechIcon from "./TechIcon.jsx";
 import Img from "./Img.jsx";
 import Reveal from "./Reveal.jsx";
@@ -10,7 +10,7 @@ import { techById } from "../data/stack.js";
 const order = [["royalty"], ["safeclaim"], ["luxecloset"], ["siwes"], ["gridwatch"]];
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 
-function Card({ project, n }) {
+function Card({ project }) {
   const [i, setI] = useState(0);
   const m = project.media[i];
   const live = project.links[0];
@@ -28,24 +28,18 @@ function Card({ project, n }) {
       </a>
 
       {project.media.length > 1 && (
-        <div className="shot-tabs" role="group" aria-label={`${project.title} screens`}>
-          {project.media.map((x, k) => (
-            <button key={x.src} type="button" aria-pressed={k === i} onClick={() => setI(k)} className="mono">
-              {x.caption}
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          className="shot-more"
+          onClick={() => setI((i + 1) % project.media.length)}
+          aria-label={`Show next screenshot of ${project.title}, ${i + 1} of ${project.media.length}`}
+        >
+          <FaImages aria-hidden="true" />
+          <span className="mono" aria-hidden="true">{i + 1}/{project.media.length}</span>
+        </button>
       )}
 
       <div className="veil">
-        <p className="veil-top mono">
-          <span className="info-n">{String(n).padStart(2, "0")}</span>
-          <span className={`status status-${project.status.kind}`}>
-            <i aria-hidden="true" />
-            {project.status.label}
-            {project.progress ? ` · ${project.progress}% built` : ""}
-          </span>
-        </p>
         <h3 className="veil-title display">{project.title}</h3>
         <p className="veil-sum">{project.summary}</p>
         <div className="veil-foot">
@@ -137,11 +131,11 @@ export default function Work() {
       </div>
 
       <ul className="rail" ref={rail} onScroll={update} tabIndex={0} aria-label="Projects, scroll sideways">
-        {order.map(([id], idx) => {
+        {order.map(([id]) => {
           const p = byId[id];
           return (
             <li className="proj" key={id} id={`project-${id}`}>
-              <Card project={p} n={idx + 1} />
+              <Card project={p} />
             </li>
           );
         })}
