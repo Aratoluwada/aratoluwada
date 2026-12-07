@@ -7,7 +7,7 @@ const links = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "journey", label: "Journey" },
+  { id: "experience", label: "Experience" },
 ];
 const socialIcons = { GitHub: FaGithub, LinkedIn: FaLinkedin, X: FaXTwitter };
 const ids = [...links.map((l) => l.id), "contact"];

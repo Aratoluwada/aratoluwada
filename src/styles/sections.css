@@ -217,7 +217,7 @@
 .social-icon { width: 30px; height: 30px; }
 .contact-links a .mono { color: var(--on-dark); overflow-wrap: anywhere; text-transform: none; }
 @media (hover: hover) { .contact-links a:hover { background: var(--lav); color: var(--ink); transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--purple); } .contact-links a:hover .mono { color: var(--deep); } }
-@media (max-width: 760px) { .contact::after { width: 120px; right: -50px; bottom: -50px; } .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 40px; } .contact-mail { width: 100%; } .contact-row .btn { flex: 1 1 100%; } }
+@media (max-width: 760px) { .contact::after { width: 120px; right: -50px; bottom: -50px; } .contact-links { grid-template-columns: 1fr; margin-bottom: 40px; } .contact-mail { width: 100%; } .contact-row .btn { flex: 1 1 100%; } }
 
 /* ---------- footer ---------- */
 .footer { background: var(--ink); color: var(--on-dark); border-top: var(--line) solid #fff; padding: 22px 0; font-size: .95rem; }
@@ -447,3 +447,4 @@
 @media (max-width: 600px) { .phones { aspect-ratio: 4 / 5; } .phones:has(> :nth-child(2):last-child) { padding-inline: 22px; } }
 @media (min-width: 761px) and (max-width: 1000px) { .contact-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .contact-links { position: relative; z-index: 2; } .contact-links a { background: var(--ink); }
+@media (max-width: 1000px) { .contact-links { grid-template-columns: 1fr; } }
