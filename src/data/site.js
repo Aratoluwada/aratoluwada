@@ -5,7 +5,6 @@ export const site = {
   name: "Aratoluwada Toluwade",
   email: "aratoluwadatoluwade@gmail.com",
   location: "Nigeria",
-  city: "Abeokuta",
   timeZone: "Africa/Lagos",
   // Drop a PDF at public/resume.pdf and set this to "/resume.pdf" to show
   // a Resume link in the navigation, hero and contact section.
@@ -18,6 +17,8 @@ export const site = {
       href: "https://www.linkedin.com/in/aratoluwada-toluwade-64b559350",
     },
     { label: "X", handle: "@aratoluwada_", href: "https://x.com/aratoluwada_" },
+    { label: "Instagram", handle: "@aratoluwada_", href: "https://www.instagram.com/aratoluwada_" },
+    { label: "TikTok", handle: "@aratoluwada_", href: "https://www.tiktok.com/@aratoluwada_" },
   ],
 };
 

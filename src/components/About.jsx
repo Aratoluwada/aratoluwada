@@ -1,10 +1,10 @@
 import Reveal from "./Reveal.jsx";
 
 const facts = [
-  ["Based in", "Abeokuta, Nigeria"],
-  ["Studying", "Mechatronics Engineering, FUNAAB"],
+  ["Based in", "Nigeria"],
+  ["Studying", "Mechatronics Engineering"],
   ["Works in", "React and JavaScript"],
-  ["Also", "Graphic design, since 2023"],
+  ["Also", "Graphic Designer"],
 ];
 
 export default function About() {
@@ -21,7 +21,7 @@ export default function About() {
 
         <Reveal className="about-copy" style={{ "--d": ".1s" }}>
           <p>
-            I'm a frontend developer, and I study Mechatronics Engineering at FUNAAB. I like the
+            I'm a frontend developer, and I study Mechatronics Engineering. I like the
             moment in a project when a design stops being a picture and starts to behave: a layout
             that holds up on a phone, a form that says what went wrong, a small detail that makes an
             interface feel considered.
@@ -31,7 +31,7 @@ export default function About() {
             spacing, type and colour as much as the code behind them.
           </p>
           <p>
-            I learn by building, breaking and debugging until it works. Right now I'm interning at
+            I learn by building, breaking and debugging until it works. This year I interned at
             SQI College of ICT, on front-end work.
           </p>
         </Reveal>
