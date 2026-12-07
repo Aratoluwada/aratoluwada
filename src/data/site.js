@@ -26,6 +26,6 @@ export const sections = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "stack", label: "Stack" },
-  { id: "journey", label: "Journey" },
+  { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];

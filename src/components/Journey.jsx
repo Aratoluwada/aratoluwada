@@ -3,12 +3,12 @@ import { journey } from "../data/journey.js";
 
 export default function Journey() {
   return (
-    <section id="journey" className="journey dots" aria-labelledby="journey-title">
+    <section id="experience" className="journey dots" aria-labelledby="experience-title">
       <div className="wrap">
         <Reveal className="sec-head">
-          <p className="mono sec-n">04 / Journey</p>
-          <h2 id="journey-title" className="display sec-title">
-            How I <span className="outline">got here</span>
+          <p className="mono sec-n">04 / Work experience</p>
+          <h2 id="experience-title" className="display sec-title">
+            Work <span className="outline">experience</span>
           </h2>
         </Reveal>
 
