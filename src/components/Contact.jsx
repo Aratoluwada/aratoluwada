@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { FaGithub, FaLinkedin, FaXTwitter, FaEnvelope, FaCopy } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaXTwitter, FaInstagram, FaTiktok, FaEnvelope, FaCopy } from "react-icons/fa6";
 import Reveal from "./Reveal.jsx";
 import { site } from "../data/site.js";
 
-const icons = { GitHub: FaGithub, LinkedIn: FaLinkedin, X: FaXTwitter };
+const icons = { GitHub: FaGithub, LinkedIn: FaLinkedin, X: FaXTwitter, Instagram: FaInstagram, TikTok: FaTiktok };
 
 export default function Contact() {
   const [copied, setCopied] = useState("");

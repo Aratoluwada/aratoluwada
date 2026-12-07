@@ -29,7 +29,7 @@ export default function Nav() {
     <header className="nav-shell">
       <nav className="nav" aria-label="Main">
         <ul className="nav-social">
-          {site.socials.map((x) => {
+          {site.socials.slice(0, 3).map((x) => {
             const Icon = socialIcons[x.label];
             return (
               <li key={x.label}>
