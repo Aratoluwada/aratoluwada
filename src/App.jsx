@@ -9,6 +9,7 @@ import Beyond from "./components/Beyond.jsx";
 import CursorLabel from "./components/CursorLabel.jsx";
 import Journey from "./components/Journey.jsx";
 import Contact from "./components/Contact.jsx";
+import ToTop from "./components/ToTop.jsx";
 import Footer from "./components/Footer.jsx";
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ToTop />
       <CursorLabel />
     </>
   );
