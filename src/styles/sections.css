@@ -448,3 +448,8 @@
 @media (min-width: 761px) and (max-width: 1000px) { .contact-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .contact-links { position: relative; z-index: 2; } .contact-links a { background: var(--ink); }
 @media (max-width: 1000px) { .contact-links { grid-template-columns: 1fr; } }
+.to-top { position: fixed; right: clamp(14px, 3vw, 28px); bottom: clamp(14px, 3vw, 28px); z-index: 40; width: 52px; height: 52px; display: grid; place-items: center; font-size: 1.15rem; color: #fff; background: var(--purple); border: var(--line) solid var(--ink); border-radius: var(--r); box-shadow: 4px 4px 0 var(--ink); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+.to-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.to-top:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.to-top:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
