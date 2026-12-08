@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaXTwitter, FaBars, FaXmark } from "react-icons/fa6";
 import { site } from "../data/site.js";
 import { useActiveSection } from "../hooks.js";
 
@@ -61,9 +61,10 @@ export default function Nav() {
           type="button"
           aria-expanded={open}
           aria-controls="nav-links"
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? "Close" : "Menu"}
+          {open ? <FaXmark aria-hidden="true" /> : <FaBars aria-hidden="true" />}
         </button>
       </nav>
     </header>
