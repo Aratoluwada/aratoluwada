@@ -65,6 +65,11 @@ export const projects = [
       "A fact-checking tool for Nigeria. It checks public-health scares, loan-app claims and benefit announcements against official circulars and gazettes, and shows the passage it relied on.",
     stack: [],
     links: [{ label: "Visit the site", href: "https://safeclaim.vercel.app" }],
+    phones: [
+      { src: work("safeclaim-m1"), w: 540, h: 1000, alt: "The SafeClaim AI home page on a phone, headline The trusted neighbour with the receipts." },
+      { src: work("safeclaim-m2"), w: 540, h: 1000, alt: "A fact check on a phone showing a contradicted claim with the official source passage." },
+      { src: work("safeclaim-m3"), w: 540, h: 1000, alt: "The official source repositories SafeClaim checks against, on a phone." },
+    ],
     media: [
       {
         caption: "Home",
@@ -193,6 +198,11 @@ export const projects = [
       { label: "Visit the site", href: "https://royaltyhallschools.vercel.app/" },
       { label: "Code", href: "https://github.com/Aratoluwada/royaltyhallschools" },
     ],
+    phones: [
+      { src: work("royalty-m1"), w: 540, h: 1000, alt: "The Royalty Hall Schools home page on a phone with a photo carousel." },
+      { src: work("royalty-m2"), w: 540, h: 1000, alt: "The Find us section with a map on a phone." },
+      { src: work("royalty-m3"), w: 540, h: 1000, alt: "The core values section of the Royalty Hall Schools website on a phone." },
+    ],
     media: [
       {
         caption: "Home",
@@ -233,6 +243,11 @@ export const projects = [
     links: [
       { label: "Visit the site", href: "https://aratoluwada-siwes.vercel.app/" },
       { label: "Code", href: "https://github.com/Aratoluwada/aratoluwada-siwes" },
+    ],
+    phones: [
+      { src: work("siwes-m1"), w: 540, h: 1000, alt: "The download page for the SIWES technical report and slides, on a phone." },
+      { src: work("siwes-m2"), w: 540, h: 1000, alt: "The Gridwatch featured project on the SIWES website, on a phone." },
+      { src: work("siwes-m3"), w: 540, h: 1000, alt: "The SIWES Technical Report landing section on a phone." },
     ],
     media: [
       {
