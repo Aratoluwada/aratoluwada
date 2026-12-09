@@ -44,7 +44,6 @@ export default function Hero() {
 
         <div className="hero-actions">
           <a className="btn btn-primary" href="#work">Explore my work</a>
-          <a className="btn" href="#contact">Get in touch</a>
           <a className="btn btn-cv" href="/Aratoluwada-Toluwade-CV.pdf" download>
             <FaDownload aria-hidden="true" /> Download CV
           </a>
