@@ -1,5 +1,6 @@
 import { site } from "../data/site.js";
 import TechIcon from "./TechIcon.jsx";
+import { FaDownload } from "react-icons/fa6";
 import { useLocalTime } from "../hooks.js";
 
 const Letters = ({ word, start }) =>
@@ -44,9 +45,12 @@ export default function Hero() {
         <div className="hero-actions">
           <a className="btn btn-primary" href="#work">Explore my work</a>
           <a className="btn" href="#contact">Get in touch</a>
+          <a className="btn btn-cv" href="/Aratoluwada-Toluwade-CV.pdf" download>
+            <FaDownload aria-hidden="true" /> Download CV
+          </a>
         </div>
         <p className="hero-status mono">
-          {site.city}, Nigeria{time ? ` · ${time} local time` : ""}
+          Nigeria{time ? ` · ${time} local time` : ""}
         </p>
       </div>
     </section>
