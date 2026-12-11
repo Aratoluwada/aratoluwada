@@ -49,6 +49,9 @@ export default function Nav() {
               </a>
             </li>
           ))}
+          <li>
+            <a href="/games/" onClick={close}>Games</a>
+          </li>
           <li className="nav-cta-item">
             <a className="btn btn-primary nav-cta" href="#contact" onClick={close}>
               Contact
