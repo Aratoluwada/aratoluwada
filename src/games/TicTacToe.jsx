@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import Confetti from "./Confetti.jsx";
 
 const LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -50,10 +51,14 @@ export default function TicTacToe() {
   const [board, setBoard] = useState(empty);
   const [turn, setTurn] = useState("X");
   const [score, setScore] = useState({ X: 0, O: 0, draw: 0 });
+  const [total, setTotal] = useState(0); // rounds in the match, 0 = endless
+
+  const played = score.X + score.O + score.draw;
+  const matchOver = total > 0 && played >= total;
 
   const result = useMemo(() => judge(board), [board]);
   const cpu = mode === "cpu" ? (mine === "X" ? "O" : "X") : null;
-  const cpuTurn = cpu && !result && turn === cpu;
+  const cpuTurn = cpu && !result && !matchOver && turn === cpu;
 
   // Record the finished round once.
   useEffect(() => {
@@ -64,6 +69,7 @@ export default function TicTacToe() {
   const [left, setLeft] = useState(0);
   useEffect(() => {
     if (!result) return;
+    if (total > 0 && played + 1 >= total) return; // last round: stay on the final board
     setLeft(4);
     const tick = setInterval(() => setLeft((n) => n - 1), 1000);
     const done = setTimeout(newRound, 4000);
@@ -87,17 +93,31 @@ export default function TicTacToe() {
   }
 
   const click = (i) => {
-    if (board[i] || result || cpuTurn) return;
+    if (board[i] || result || matchOver || cpuTurn) return;
     play(i);
   };
 
   const newRound = () => { setBoard(empty()); setTurn("X"); };
   const resetAll = () => { newRound(); setScore({ X: 0, O: 0, draw: 0 }); };
   const change = (fn) => (v) => { fn(v); newRound(); setScore({ X: 0, O: 0, draw: 0 }); };
+  const setRounds = (n) => { setTotal(n); newRound(); setScore({ X: 0, O: 0, draw: 0 }); };
+  const presets = [0, 3, 5, 10];
+  const customVal = presets.includes(total) ? "" : total;
 
   const names = mode === "cpu"
     ? { [mine]: "You", [cpu]: "Computer" }
     : { X: "Player X", O: "Player O" };
+
+  // Overall result once the chosen number of rounds is done.
+  let verdict = null;
+  if (matchOver) {
+    if (score.X === score.O) verdict = { text: "The match is a draw", good: false };
+    else {
+      const w = score.X > score.O ? "X" : "O";
+      if (mode === "cpu") verdict = w === mine ? { text: "You win the match!", good: true } : { text: "The computer wins the match", good: false };
+      else verdict = { text: `${names[w]} wins the match!`, good: true };
+    }
+  }
 
   let status;
   if (result?.winner === "draw") status = "It's a draw.";
@@ -114,6 +134,12 @@ export default function TicTacToe() {
       </div>
 
       <div className="ttt-opts">
+        <Seg label="Rounds" value={total} onChange={setRounds} items={[[0, "Endless"], [3, "3"], [5, "5"], [10, "10"]]} />
+        <label className="seg custom">
+          <span className="mono">Or pick your own number</span>
+          <input type="number" inputMode="numeric" min="1" max="99" placeholder="e.g. 7" value={customVal}
+            onChange={(e) => { const n = Math.max(0, Math.min(99, parseInt(e.target.value, 10) || 0)); setRounds(n); }} />
+        </label>
         <Seg label="Play against" value={mode} onChange={change(setMode)} items={[["cpu", "Computer"], ["two", "A friend"]]} />
         {mode === "cpu" && (
           <>
@@ -129,6 +155,7 @@ export default function TicTacToe() {
         <div className="sc sc-o"><span className="mono">{names.O}</span><b>{score.O}</b></div>
       </div>
 
+      {total > 0 && <p className="mono ttt-round">{matchOver ? "Match over" : `Round ${played + 1} of ${total}`}</p>}
       <p className="ttt-status" role="status" aria-live="polite">{status}</p>
 
       <div className="ttt-board" role="grid" aria-label="Tic tac toe board">
@@ -150,8 +177,16 @@ export default function TicTacToe() {
         })}
       </div>
 
+      {verdict && (
+        <div className={`ttt-verdict${verdict.good ? " good" : ""}`} role="alert">
+          <b>{verdict.text}</b>
+          <span className="mono">Final score {score.X} : {score.O}{score.draw ? ` (${score.draw} drawn)` : ""}</span>
+        </div>
+      )}
+      {verdict?.good && <Confetti />}
+
       <div className="ttt-actions">
-        <button type="button" className="btn btn-primary" onClick={newRound}>{result ? "Play now" : "Restart round"}</button>
+        <button type="button" className="btn btn-primary" onClick={matchOver ? () => setRounds(total) : newRound}>{matchOver ? "New match" : result ? "Play now" : "Restart round"}</button>
         <button type="button" className="btn" onClick={resetAll}>Reset score</button>
       </div>
     </section>
