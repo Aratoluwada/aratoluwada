@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FaShuffle } from "react-icons/fa6";
 import Confetti from "./Confetti.jsx";
 import answers from "./data/answers.json";
 
@@ -84,7 +85,7 @@ export default function Wordle() {
     return Array.from({ length: COLS }, () => ({ l: "", m: "" }));
   });
 
-  const status = won ? `You got it in ${rows.length} ${rows.length === 1 ? "guess" : "guesses"}!` : lost ? `The word was ${answer.toUpperCase()}.` : msg || `Guess ${rows.length + 1} of ${ROWS}`;
+  const status = won ? `You got it in ${rows.length} ${rows.length === 1 ? "guess" : "guesses"}! Tap the shuffle icon for a new word.` : lost ? `The word was ${answer.toUpperCase()}. Tap the shuffle icon for a new one.` : msg || `Guess ${rows.length + 1} of ${ROWS}`;
 
   return (
     <section className="ttt" aria-labelledby="wd-title">
@@ -109,7 +110,6 @@ export default function Wordle() {
       <div className="wd-keys">
         {KEYS.map((row, ri) => (
           <div className="wd-krow" key={ri}>
-            {ri === 2 && <button type="button" className="wd-key wide" onClick={() => type("enter")}>Enter</button>}
             {row.split("").map((k) => (
               <button type="button" key={k} className={`wd-key ${keyState[k] || ""}`} onClick={() => type(k)} aria-label={k}>{k}</button>
             ))}
@@ -119,8 +119,11 @@ export default function Wordle() {
       </div>
 
       {won && <Confetti />}
-      <div className="ttt-actions">
-        <button type="button" className="btn btn-primary" onClick={restart}>{over ? "New word" : "Skip this word"}</button>
+      <div className="wd-bar">
+        <button type="button" className="btn btn-primary wd-enter" onClick={() => type("enter")} disabled={over}>Enter</button>
+        <button type="button" className="btn wd-shuffle" onClick={restart} aria-label="Get a new word" title="New word">
+          <FaShuffle aria-hidden="true" />
+        </button>
       </div>
     </section>
   );
