@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FaGithub, FaLinkedin, FaXTwitter, FaBars, FaXmark } from "react-icons/fa6";
+import { FaGithub, FaLinkedin, FaXTwitter, FaBars, FaXmark, FaGamepad } from "react-icons/fa6";
 import { site } from "../data/site.js";
 import { useActiveSection } from "../hooks.js";
 
@@ -41,6 +41,10 @@ export default function Nav() {
           })}
         </ul>
 
+        <a className="nav-play" href="/games/">
+          <FaGamepad aria-hidden="true" /> Play<span className="nav-play-more"> a game</span>
+        </a>
+
         <ul id="nav-links" className={`nav-links${open ? " is-open" : ""}`}>
           {links.map((l) => (
             <li key={l.id}>
@@ -49,9 +53,6 @@ export default function Nav() {
               </a>
             </li>
           ))}
-          <li>
-            <a href="/games/" onClick={close}>Games</a>
-          </li>
           <li className="nav-cta-item">
             <a className="btn btn-primary nav-cta" href="#contact" onClick={close}>
               Contact

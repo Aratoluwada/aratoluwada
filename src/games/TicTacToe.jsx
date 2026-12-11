@@ -60,6 +60,16 @@ export default function TicTacToe() {
     if (result) setScore((s) => ({ ...s, [result.winner]: s[result.winner] + 1 }));
   }, [result]);
 
+  // After a win, loss or draw, clear the board on its own after a few seconds.
+  const [left, setLeft] = useState(0);
+  useEffect(() => {
+    if (!result) return;
+    setLeft(4);
+    const tick = setInterval(() => setLeft((n) => n - 1), 1000);
+    const done = setTimeout(newRound, 4000);
+    return () => { clearInterval(tick); clearTimeout(done); };
+  }, [result]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Computer move, with a short pause so it feels like a reply.
   useEffect(() => {
     if (!cpuTurn) return;
@@ -94,6 +104,7 @@ export default function TicTacToe() {
   else if (result) status = mode === "cpu" ? (result.winner === mine ? "You win!" : "The computer wins.") : `${names[result.winner]} wins!`;
   else if (cpuTurn) status = "Computer is thinking…";
   else status = mode === "cpu" ? "Your turn." : `${names[turn]}'s turn.`;
+  if (result && left > 0) status += ` New round in ${left}…`;
 
   return (
     <section className="ttt" aria-labelledby="ttt-title">
@@ -140,7 +151,7 @@ export default function TicTacToe() {
       </div>
 
       <div className="ttt-actions">
-        <button type="button" className="btn btn-primary" onClick={newRound}>{result ? "Play again" : "Restart round"}</button>
+        <button type="button" className="btn btn-primary" onClick={newRound}>{result ? "Play now" : "Restart round"}</button>
         <button type="button" className="btn" onClick={resetAll}>Reset score</button>
       </div>
     </section>
