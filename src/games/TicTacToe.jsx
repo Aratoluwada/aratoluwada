@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Confetti from "./Confetti.jsx";
+import { Seg } from "./ui.jsx";
 
 const LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -190,18 +191,5 @@ export default function TicTacToe() {
         <button type="button" className="btn" onClick={resetAll}>Reset score</button>
       </div>
     </section>
-  );
-}
-
-function Seg({ label, value, onChange, items }) {
-  return (
-    <div className="seg" role="group" aria-label={label}>
-      <span className="mono">{label}</span>
-      <div>
-        {items.map(([v, t]) => (
-          <button key={v} type="button" className={value === v ? "on" : ""} aria-pressed={value === v} onClick={() => onChange(v)}>{t}</button>
-        ))}
-      </div>
-    </div>
   );
 }

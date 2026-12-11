@@ -44,3 +44,41 @@ body { background-color: var(--lav-soft); background-image: radial-gradient(rgba
 .confetti { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
 .confetti i { position: absolute; top: -20px; display: block; opacity: 0; animation-name: confetti-fall; animation-timing-function: linear; animation-fill-mode: forwards; }
 @keyframes confetti-fall { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 1; transform: translate(var(--drift), 110vh) rotate(var(--spin)); } }
+.g-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.g-tabs button { min-height: 46px; padding: 0 18px; font: 700 .8rem var(--f-display); letter-spacing: .04em; text-transform: uppercase; background: var(--white); border: var(--line-thin) solid var(--ink); border-radius: var(--r-sm); box-shadow: 3px 3px 0 var(--ink); }
+.g-tabs button.on { background: var(--purple); color: #fff; }
+
+.mm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2vw, 12px); }
+.mm-card { aspect-ratio: 1; display: grid; place-items: center; align-content: center; gap: 4px; padding: 4px; background: var(--purple); color: #fff; border: var(--line) solid var(--ink); border-radius: var(--r); box-shadow: 3px 3px 0 var(--ink); font: 800 clamp(1.4rem, 7vw, 2rem)/1 var(--f-display); }
+.mm-card.up { background: var(--white); color: var(--ink); cursor: default; }
+.mm-card.ok { background: var(--yellow-t); }
+.mm-card .ticon { width: clamp(24px, 8vw, 38px); height: clamp(24px, 8vw, 38px); }
+.mm-card span { font: 500 .56rem/1.1 var(--f-mono); text-transform: uppercase; letter-spacing: .02em; text-align: center; overflow-wrap: anywhere; }
+
+.wd-how { color: var(--grey); font-size: .88rem; }
+.wd-grid { display: grid; gap: 6px; width: min(100%, 320px); margin-inline: auto; }
+.wd-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.wd-cell { aspect-ratio: 1; display: grid; place-items: center; font: 800 1.6rem/1 var(--f-display); text-transform: uppercase; border: var(--line-thin) solid #b9aed0; border-radius: var(--r-sm); background: var(--white); }
+.wd-cell.typing { border-color: var(--ink); }
+.wd-cell.correct { background: var(--purple); border-color: var(--ink); color: #fff; }
+.wd-cell.present { background: var(--yellow); border-color: var(--ink); }
+.wd-cell.absent { background: #d9d2e4; border-color: #d9d2e4; color: var(--ink); }
+.wd-keys { display: grid; gap: 6px; }
+.wd-krow { display: flex; justify-content: center; gap: 5px; }
+.wd-key { flex: 1 1 0; min-width: 0; max-width: 44px; min-height: 48px; padding: 0; font: 700 .85rem var(--f-display); text-transform: uppercase; background: var(--lav); border: var(--line-thin) solid var(--ink); border-radius: 6px; }
+.wd-key.wide { flex: 1.6 1 0; max-width: 64px; font-size: .62rem; }
+.wd-key.correct { background: var(--purple); color: #fff; }
+.wd-key.present { background: var(--yellow); }
+.wd-key.absent { background: #d9d2e4; color: #7d7590; border-color: #b9aed0; }
+
+.rps-arena { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+.rps-pick { display: grid; place-items: center; gap: 6px; min-height: 120px; padding: 12px; background: var(--lav-soft); border: var(--line) solid var(--ink); border-radius: var(--r); font-size: 3rem; }
+.rps-pick b { font: 800 3rem/1 var(--f-display); color: #b9aed0; }
+.rps-pick .mono { font-size: .62rem; }
+.rps-pick.won { background: var(--yellow); }
+.rps-vs { color: var(--grey); }
+.rps-moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rps-move { display: grid; place-items: center; gap: 6px; min-height: 92px; font: 700 .72rem var(--f-display); text-transform: uppercase; letter-spacing: .04em; background: var(--white); border: var(--line) solid var(--ink); border-radius: var(--r); box-shadow: 4px 4px 0 var(--ink); }
+.rps-move svg { font-size: 1.9rem; }
+.rps-move:not(:disabled):active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.rps-move:disabled { opacity: .55; cursor: default; }
