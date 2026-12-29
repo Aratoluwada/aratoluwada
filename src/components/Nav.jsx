@@ -42,7 +42,7 @@ export default function Nav() {
         </ul>
 
         <a className="nav-play" href="/games/">
-          <FaGamepad aria-hidden="true" /> Play<span className="nav-play-more"> a game</span>
+          <FaGamepad aria-hidden="true" /> <span>Play<span className="nav-play-more"> a game</span></span>
         </a>
 
         <ul id="nav-links" className={`nav-links${open ? " is-open" : ""}`}>
